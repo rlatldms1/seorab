@@ -153,10 +153,16 @@ const VIEWS = {
       <div class="progress"><div style="width:${i / QS.length * 100}%"></div></div>
       <div class="sec"><span class="tag">지난 한 달</span><p class="title" style="min-height:62px">${q.t}</p><p class="p">이것 때문에 얼마나 곤란했어?</p></div>
       <div class="sec" style="padding-top:0;display:grid;gap:8px">
-      ${['괜찮았어', '가끔 좀', '꽤 곤란', '자주 곤란', '아주 곤란'].map((t, v) => `<button class="box" data-v="${v}">${t}</button>`).join('')}</div>`;
+      ${['괜찮았어', '가끔 좀', '꽤 곤란', '자주 곤란', '아주 곤란'].map((t, v) => `<button class="box${S.draft[i]?.v === v ? ' on' : ''}" data-v="${v}" aria-pressed="${S.draft[i]?.v === v}">${t}</button>`).join('')}</div>
+      <div class="foot stick"><button class="cta" id="next"${S.draft[i] ? '' : ' disabled'}>다음</button></div>`;
     on('[data-v]', e => {
-      S.draft[i] = { k: q.k, v: +e.currentTarget.dataset.v }; save();
+      const b = e.currentTarget;
+      S.draft[i] = { k: q.k, v: +b.dataset.v }; save();
+      $$('[data-v]', screen).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+      $('#next').disabled = false;
       tone(500 + (i % PART) * 40, .07, 'triangle');
+    });
+    on('#next', () => {
       if (i + 1 >= QS.length) go('pick');
       else if ((i + 1) % PART === 0) go('rest', i + 1);
       else go('quiz', i + 1);
