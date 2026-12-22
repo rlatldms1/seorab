@@ -115,4 +115,4 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 /* 검사: 고른 답 표시 + 아래 고정 '다음' */
 .box.on{background:var(--blue);color:var(--white);font-weight:700}
 .foot.stick{position:sticky;bottom:0;background:var(--white);padding-bottom:max(20px,env(safe-area-inset-bottom));z-index:2}
-.cta:disabled{opacity:.3;cursor:default}
+.foot[hidden]{display:none}

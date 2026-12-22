@@ -154,12 +154,12 @@ const VIEWS = {
       <div class="sec"><span class="tag">지난 한 달</span><p class="title" style="min-height:62px">${q.t}</p><p class="p">이것 때문에 얼마나 곤란했어?</p></div>
       <div class="sec" style="padding-top:0;display:grid;gap:8px">
       ${['괜찮았어', '가끔 좀', '꽤 곤란', '자주 곤란', '아주 곤란'].map((t, v) => `<button class="box${S.draft[i]?.v === v ? ' on' : ''}" data-v="${v}" aria-pressed="${S.draft[i]?.v === v}">${t}</button>`).join('')}</div>
-      <div class="foot stick"><button class="cta" id="next"${S.draft[i] ? '' : ' disabled'}>다음</button></div>`;
+      <div class="foot stick" id="nextbar"${S.draft[i] ? '' : ' hidden'}><button class="cta" id="next">다음 질문으로 넘어가기</button></div>`;
     on('[data-v]', e => {
       const b = e.currentTarget;
       S.draft[i] = { k: q.k, v: +b.dataset.v }; save();
       $$('[data-v]', screen).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
-      $('#next').disabled = false;
+      $('#nextbar').hidden = false;
       tone(500 + (i % PART) * 40, .07, 'triangle');
     });
     on('#next', () => {
