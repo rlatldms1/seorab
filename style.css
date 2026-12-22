@@ -2,11 +2,10 @@
    파란 바탕, 흰 버블 레터링+검정 그림자, 검정 원, 흰 화면, 파란 태그, 검정 버튼 */
 :root{--blue:#4a73ff;--ink:#23262b;--white:#fff;--gray:#f4f5f7;--line:#eceef1;--sub:#8b9099;--tint:#eaefff;--red:#f0443c}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--blue);min-height:100dvh;display:flex;align-items:center;justify-content:center;font-family:SUIT,"Apple SD Gothic Neo",sans-serif;color:var(--ink);letter-spacing:-.02em}
+body{background:var(--white);font-family:SUIT,"Apple SD Gothic Neo",sans-serif;color:var(--ink);letter-spacing:-.02em}
 button,input{font:inherit;color:inherit;letter-spacing:inherit}
 button{border:0;background:none;cursor:pointer}
-#phone{width:390px;height:min(844px,100dvh - 24px);background:var(--white);border:10px solid #eef1f8;border-radius:54px;box-shadow:14px 18px 0 rgba(20,30,90,.22);overflow:hidden;display:flex;flex-direction:column}
-@media (max-width:480px){#phone{width:100vw;height:100dvh;border:0;border-radius:0;box-shadow:none}}
+#phone{width:100%;height:100vh;height:100dvh;background:var(--white);overflow:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
 #screen{flex:1;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;position:relative;scrollbar-width:none}
 #screen::-webkit-scrollbar{display:none}
 #screen>*{flex-shrink:0}
@@ -103,5 +102,12 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .agree{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--white);padding:4px 0}
 .agree input{width:20px;height:20px;accent-color:var(--blue)}
 .cover .stagecircle .cta{flex-shrink:0}
-/* 폰 노치·홈바 */
-@media (max-width:480px){#phone{padding-top:env(safe-area-inset-top);background:var(--white)}#tabs{padding-bottom:max(18px,env(safe-area-inset-bottom))}}
+/* 화면 전체를 쓰고, 넓은 화면에서는 내용만 가운데로 */
+:root{--side:max(22px,calc(50% - 280px))}
+.sec,.foot{padding-left:var(--side);padding-right:var(--side)}
+.progress{margin-left:var(--side);margin-right:var(--side)}
+.line,.note{left:var(--side);right:var(--side)}
+.hits{padding-left:var(--side);padding-right:var(--side)}
+.bar{max-width:560px;margin:0 auto}
+#tabs{padding-left:var(--side);padding-right:var(--side);padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.stagecircle .cta{max-width:420px}

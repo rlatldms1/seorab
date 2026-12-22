@@ -449,9 +449,18 @@ async function logout() {
   UID = null; S = blank(); go('login');
 }
 
+/* 로그인하다 실패하면 주소에 에러가 붙어 돌아온다. 조용히 넘기지 말고 보여준다 */
+function loginError() {
+  const q = new URLSearchParams(location.search + '&' + location.hash.slice(1));
+  if (!q.get('error')) return '';
+  history.replaceState(null, '', location.pathname);
+  return `로그인이 안 됐어. 다시 눌러줘 (${q.get('error_description') || q.get('error')})`;
+}
+
 async function boot() {
+  const failed = loginError();
   try { UID = await Cloud.user(); } catch (e) { UID = null; }
-  if (!UID) return go('login');
+  if (!UID) { go('login'); if (failed) $('#msg').textContent = failed; return; }
   let local = null, remote = null;
   try { local = JSON.parse(localStorage.getItem(cacheKey())); } catch (e) {}
   try { remote = await Cloud.load(); } catch (e) {} // 인터넷이 없으면 폰에 저장된 것으로
